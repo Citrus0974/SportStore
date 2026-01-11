@@ -1,27 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SportStore.Models;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Add services to the container.
 builder.Services.AddControllersWithViews(options => options.EnableEndpointRouting = false);
-builder.Services.AddTransient<IProductRepository, FakeProductRepository>();
+builder.Services.AddDbContext<AppDBContext>(options => options.UseSqlServer(builder.Configuration["Data:SportsStoreProducts:ConnectionString"]));
+builder.Services.AddTransient<IProductRepository, EFProductRepository>();
+
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage();
+} else
+{
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseStatusCodePages();
-app.UseMvcWithDefaultRoute();
-
 app.UseRouting();
 app.UseMvc(routes =>
 {
@@ -33,5 +38,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+SeedData.EnsurePopulated(app);
 
 app.Run();
