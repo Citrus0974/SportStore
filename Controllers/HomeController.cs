@@ -15,7 +15,8 @@ namespace SportStore.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            return Redirect("/Product/List");
+            //return View();
         }
 
         public IActionResult Privacy()

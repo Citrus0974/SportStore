@@ -1,11 +1,19 @@
 ﻿<!DOCTYPE html>
 <html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>SportsStore</title>
+    <head>
+        <meta name="viewport" content="width=device-width" />
+        <title>SportsStore</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
     </head>
     <body>
-        <div>
+        <nav class="navbar navbar-inverse">
+            <a class="navbar-brand" href="#">Sport Store</a>
+        </nav>
+        <div class="row panel">
+        <div id="categories" class="col-sm-3"> </div>
+            columns list (will be added later)
+        </div>
+        <div class="col-xs-8">
             @RenderBody()
         </div>
     </body>

@@ -1,10 +1,14 @@
-﻿@model IEnumerable<Product>
+﻿@using SportStore.Models.ViewModels
+@model ProductsListViewModel
 
-@foreach (var p in Model)
+@foreach (var p in Model.Products)
 {
-    <div>
-        <h3>@p.Name</h3>
-        @p.Description
-        <h4>@p.Price.ToString("c")</h4>
+    <div class="well">
+        <h3><strong>@p.Name</strong></h3>
+        <div class="pull-right label label-primary">@p.Price.ToString("c")</div>
+        <div class="lead">@p.Description</div>
     </div>
 }
+<div page-model="@Model.PagingInfo" page-action="List"
+page-classes-enabled="true" page-class="btn" page-class-normal="btn-default" page-class-selected="btn-primary" 
+class="btn-group right pull-right"></div>
