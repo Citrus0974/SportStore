@@ -1,0 +1,9 @@
+﻿@model Product
+@{
+
+    <div class="well">
+        <h3><strong>@Model.Name</strong></h3>
+        <div class="pull-right label label-primary">@Model.Price.ToString("c")</div>
+        <div class="lead">@Model.Description</div>
+    </div>
+}
