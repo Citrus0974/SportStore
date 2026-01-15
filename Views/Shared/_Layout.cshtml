@@ -11,7 +11,7 @@
         </nav>
         <div class="row panel">
         <div id="categories" class="col-sm-3"> </div>
-            columns list (will be added later)
+            @await Component.InvokeAsync("NavigationMenu")
         </div>
         <div class="col-xs-8">
             @RenderBody()

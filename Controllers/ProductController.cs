@@ -12,13 +12,15 @@ namespace SportStore.Controllers
         {
             _repository = repo;
         }
-        public ViewResult List(int page = 1)
+        public ViewResult List(string category, int page = 1)
         {
             //return View(_repository.Products.OrderBy(p => p.ProductID).Skip((page-1)*PageSize).Take(PageSize));
             return View(new ProductsListViewModel
             {
-                Products = _repository.Products.OrderBy(p => p.ProductID).Skip((page - 1) * PageSize).Take(PageSize),
-                PagingInfo = new PagingInfo { CurrPage = page, ItemsPerPage = PageSize, TotalItems = _repository.Products.Count() }
+                Products = _repository.Products.Where(p=> category == null || p.Category == category).OrderBy(p => p.ProductID).Skip((page - 1) * PageSize).Take(PageSize),
+                PagingInfo = new PagingInfo { CurrPage = page, ItemsPerPage = PageSize,
+                    TotalItems = category == null ? _repository.Products.Count() : _repository.Products.Where(p => p.Category == category).Count()},
+                CurrCategory = category
             });
         }
     }
