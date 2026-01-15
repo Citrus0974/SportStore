@@ -10,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(options => options.EnableEndpointRouting = false);
 builder.Services.AddDbContext<AppDBContext>(options => options.UseSqlServer(builder.Configuration["Data:SportsStoreProducts:ConnectionString"]));
 builder.Services.AddTransient<IProductRepository, EFProductRepository>();
+builder.Services.AddMemoryCache();
+builder.Services.AddSession();
 
 
 var app = builder.Build();
@@ -28,6 +30,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseStatusCodePages();
 app.UseRouting();
+app.UseSession();
 app.UseMvc(routes =>
 {
     routes.MapRoute(name: "default", template: "{contorller=Product}/{action=List}/{id?}");

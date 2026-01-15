@@ -4,6 +4,12 @@
     <div class="panel-center tab-pane align-content-center">
         <h3><strong>@Model.Name</strong></h3>
         <div class="pull-right label label-primary">@Model.Price.ToString("c")</div>
-        <div class="lead">@Model.Description</div>
+        <form id="@Model.ProductID" asp-action="AddToCart" asp-asp-controller="Cart" method="post">
+            <input type="hidden" asp-asp-for="ProductID"/>
+            <input type="hidden" name="returnUrl" value=@ViewContext.HttpContext.Request.PathAndQuery() />
+            <div class="lead">@Model.Description</div>
+            <button type="submit" class="btn btn-success btn-sm end-50">Add to Cart</button>
+        </form>
+        
     </div>
 }
