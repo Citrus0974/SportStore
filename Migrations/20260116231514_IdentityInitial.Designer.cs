@@ -12,7 +12,7 @@ using SportStore.Models;
 namespace SportStore.Migrations
 {
     [DbContext(typeof(AppIdentityDbContext))]
-    [Migration("20260116210700_IdentityInitial")]
+    [Migration("20260116231514_IdentityInitial")]
     partial class IdentityInitial
     {
         /// <inheritdoc />

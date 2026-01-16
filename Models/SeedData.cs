@@ -10,7 +10,7 @@ namespace SportStore.Models
             using var scope = app.ApplicationServices.CreateScope();
 
             AppDBContext context = scope.ServiceProvider.GetRequiredService<AppDBContext>();
-            context.Database.EnsureCreated();
+            //context.Database.EnsureCreated();
 
             if (!context.Products.Any())
             {
