@@ -10,49 +10,36 @@ namespace SportStore.Controllers
     public class CartController : Controller
     {
         private readonly IProductRepository _repository;
+        private ShoppingCart _cart;
 
-        public CartController(IProductRepository repository)
+        public CartController(IProductRepository repository, ShoppingCart cartService)
         {
             _repository = repository;
+            _cart = cartService;
         }
 
         public RedirectToActionResult AddToCart(int ProductID, string returnUrl)
         {
             Product product = _repository.Products.FirstOrDefault(p => p.ProductID == ProductID);
             if (product != null) {
-                ShoppingCart cart = GetShoppingCart();
-                cart.AddItem(product, 1);
-                SaveCart(cart);
+                _cart.AddItem(product, 1);
             }
             return RedirectToAction("Index", new { returnUrl });
         }
 
-        public RedirectToActionResult RemoveFromCart(int prodictID, string returnUrl)
+        public RedirectToActionResult RemoveFromCart(int productID, string returnUrl)
         {
-            Product product = _repository.Products.FirstOrDefault(p => p.ProductID == prodictID);
+            Product product = _repository.Products.FirstOrDefault(p => p.ProductID == productID);
             if (product != null)
             {
-                ShoppingCart cart = GetShoppingCart();
-                cart.RemoveLine(product);
-                SaveCart(cart);
+                _cart.RemoveLine(product);
             }
             return RedirectToAction("Index", new { returnUrl });
-        }
-
-        private ShoppingCart GetShoppingCart()
-        {
-            ShoppingCart cart = HttpContext.Session.GetJson<ShoppingCart>("ShoppingCart") ?? new ShoppingCart();
-            return cart;
-        }
-
-        private void SaveCart(ShoppingCart cart)
-        {
-            HttpContext.Session.SetJson("ShoppingCart", cart);
         }
 
         public IActionResult Index(string returnUrl)
         {
-            return View(new CartIndexViewModel { Cart = GetShoppingCart(), ReturnUrl = returnUrl });
+            return View(new CartIndexViewModel { Cart = _cart, ReturnUrl = returnUrl });
         }
     }
 }
