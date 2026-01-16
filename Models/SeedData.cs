@@ -10,7 +10,7 @@ namespace SportStore.Models
             using var scope = app.ApplicationServices.CreateScope();
 
             AppDBContext context = scope.ServiceProvider.GetRequiredService<AppDBContext>();
-            context.Database.EnsureCreated();
+            //context.Database.EnsureCreated();
 
             if (!context.Products.Any())
             {
@@ -24,6 +24,14 @@ namespace SportStore.Models
                     new Product { Name = "Unst eady Chair", Description = "Secr etly give your oppone nt а disadvantage", Category = " Chess", Price = 29.95m }, 
                     new Product { Name = " Human Chess Board", Description = "А fun game for t he family", Category = "Chess", Price = 75 },
                     new Product { Name = "Bling-Bling King", Description = "Gold-plated, diamond-s t udd ed King", Category = "Che ss", Price = 1200 }
+                    );
+                context.SaveChanges();
+            }
+            if (!context.Orders.Any())
+            {
+                context.Orders.AddRange(
+                    new Order { Lines = null, Name = "test", AdressLine1 = "gde123", City = "Siettle", Country = "Belarus", GiftWrap = false },
+                    new Order { Lines = null, Name = "test2", AdressLine1 = "gde1234", AdressLine2 = "kuda4321", City = "Siettle1", Country = "Belarus2", GiftWrap = true }
                     );
                 context.SaveChanges();
             }

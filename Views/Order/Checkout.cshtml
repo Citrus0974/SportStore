@@ -1,0 +1,57 @@
+﻿@model Order
+@{
+
+}
+
+<h2> checkout now!</h2>
+<p>Please enter your order details and we'll ship your goods right away!</p>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form asp-action="Checkout" method="post">
+    <div class="form-control">
+        <label>
+            Name:
+            <input asp-for="Name" class="form-control" />
+        </label>
+    </div>
+    <h3>Adress:</h3>
+    <div class="form-control">
+        <label>
+            Line 1:
+            <input asp-for="AdressLine1" class="form-control" />
+        </label>
+    </div>
+    <div class="form-control">
+        <label>
+            Line 2:
+            <input asp-for="AdressLine2" class="form-control" />
+        </label>
+    </div>
+    <div class="form-control">
+        <label>
+            Line 3:
+            <input asp-for="AdressLine3" class="form-control" />
+        </label>
+    </div>
+    <div class="form-control">
+        <label>
+            City:
+            <input asp-for="City" class="form-control" />
+        </label>
+    </div>
+    <div class="form-control">
+        <label>
+            Country:
+            <input asp-for="Country" class="form-control" />
+        </label>
+    </div>
+    <h3>Options:</h3>
+    <div class="form-control">
+        <label>
+            <input asp-for="GiftWrap"/>
+            Gift wrap for your items
+        </label>
+    </div>
+    <div class="text-center">
+        <input class="btn btn-primary" type="submit" value="Complete Order"/>
+    </div>
+</form>
