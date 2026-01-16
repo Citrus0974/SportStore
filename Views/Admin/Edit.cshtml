@@ -6,6 +6,7 @@
 }
 
 <form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
     <input type="hidden" asp-for="ProductID" />
     <div class="form-check">
         <label asp-for="Name"></label>
