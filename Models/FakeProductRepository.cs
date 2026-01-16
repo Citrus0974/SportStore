@@ -12,9 +12,16 @@ namespace SportStore.Models
             new Product { Name = "Running shoes", Price = 95}
         };
 
+        public Product DeleteProduct(int productID)
+        {
+            return new Product();
+        }
+
         public void SaveProduct(Product product)
         {
             Products.Append(product);
         }
+
+
     }
 }

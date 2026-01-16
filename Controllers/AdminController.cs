@@ -40,5 +40,16 @@ namespace SportStore.Controllers
         {
             return View("Edit", new Product());
         }
+
+        [HttpPost]
+        public IActionResult Delete(int productID)
+        {
+            Product deleted = _repository.DeleteProduct(productID);
+            if(deleted != null)
+            {
+                TempData["message"] = $"{deleted.Name} was deleted";
+            }
+            return RedirectToAction("Index");
+        }
     }
 }
