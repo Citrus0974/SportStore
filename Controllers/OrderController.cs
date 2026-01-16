@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SportStore.Models;
 
 namespace SportStore.Controllers
@@ -42,12 +43,14 @@ namespace SportStore.Controllers
             return View();
         }
 
+        [Authorize]
         public ViewResult List()
         {
             return View(_repository.Orders.Where(o => !o.shipped));
         }
 
         [HttpPost]
+        [Authorize]
         public IActionResult MarkShipped(int orderID)
         {
             Order order = _repository.Orders.FirstOrDefault(o => o.OrderID == orderID);
