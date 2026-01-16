@@ -1,4 +1,6 @@
 ﻿
+using Microsoft.AspNetCore.Components.Sections;
+
 namespace SportStore.Models
 {
     public class FakeProductRepository : IProductRepository
@@ -9,5 +11,10 @@ namespace SportStore.Models
             new Product { Name = "Surf Board", Price = 179},
             new Product { Name = "Running shoes", Price = 95}
         };
+
+        public void SaveProduct(Product product)
+        {
+            Products.Append(product);
+        }
     }
 }
