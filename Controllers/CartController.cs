@@ -2,6 +2,7 @@
 using Microsoft.IdentityModel.Tokens;
 using SportStore.AdditionalInfrastructure;
 using SportStore.Models;
+using SportStore.Models.ViewModels;
 using System.Data.Common;
 
 namespace SportStore.Controllers
@@ -15,10 +16,10 @@ namespace SportStore.Controllers
             _repository = repository;
         }
 
-        public RedirectToActionResult AddToCart(int productID, string returnUrl)
+        public RedirectToActionResult AddToCart(int ProductID, string returnUrl)
         {
-            Product product = _repository.Products.FirstOrDefault(p => p.ProductID == productID);
-            if (product == null) {
+            Product product = _repository.Products.FirstOrDefault(p => p.ProductID == ProductID);
+            if (product != null) {
                 ShoppingCart cart = GetShoppingCart();
                 cart.AddItem(product, 1);
                 SaveCart(cart);
@@ -49,9 +50,9 @@ namespace SportStore.Controllers
             HttpContext.Session.SetJson("ShoppingCart", cart);
         }
 
-        public IActionResult Index()
+        public IActionResult Index(string returnUrl)
         {
-            return View();
+            return View(new CartIndexViewModel { Cart = GetShoppingCart(), ReturnUrl = returnUrl });
         }
     }
 }

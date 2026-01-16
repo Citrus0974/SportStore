@@ -6,7 +6,7 @@ namespace SportStore.AdditionalInfrastructure
     {
         public static string PathAndQuery(this HttpRequest request)
         {
-            return request.QueryString.HasValue ? $"{request.Path}{request.QueryString.ToString}" : request.Path.ToString();
+            return request.QueryString.HasValue ? $"{request.Path}{request.QueryString}" : request.Path.ToString();
         }
     }
 }

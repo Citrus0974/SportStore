@@ -31,15 +31,21 @@
             return LineCollection.Sum(e => e.Product.Price*e.Quantity);
         }
 
+
+
         public virtual void ClearCart()
         {
             LineCollection.Clear();
         }
 
-        public virtual IEnumerable<CartLine> Lines()
+        public virtual IEnumerable<CartLine> Lines
         {
-            return LineCollection;
+            get
+            {
+                return LineCollection;
+            }
         }
+
         public class CartLine
         {
             public int CartLineID { get; set; }
