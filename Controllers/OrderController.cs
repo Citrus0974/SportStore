@@ -41,5 +41,22 @@ namespace SportStore.Controllers
             _cart.ClearCart();
             return View();
         }
+
+        public ViewResult List()
+        {
+            return View(_repository.Orders.Where(o => !o.shipped));
+        }
+
+        [HttpPost]
+        public IActionResult MarkShipped(int orderID)
+        {
+            Order order = _repository.Orders.FirstOrDefault(o => o.OrderID == orderID);
+            if (order != null)
+            {
+                order.shipped = true;
+                _repository.SaveOrder(order);
+            }
+            return RedirectToAction(nameof(List));
+        }
     }
 }

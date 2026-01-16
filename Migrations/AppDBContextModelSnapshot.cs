@@ -55,6 +55,9 @@ namespace SportStore.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("shipped")
+                        .HasColumnType("bit");
+
                     b.HasKey("OrderID");
 
                     b.ToTable("Orders");

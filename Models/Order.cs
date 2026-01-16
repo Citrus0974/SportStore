@@ -12,6 +12,9 @@ namespace SportStore.Models
         [BindNever]
         public ICollection<ShoppingCart.CartLine>? Lines { get; set; }
 
+        [BindNever]
+        public bool shipped { get; set; }
+
         [Required(ErrorMessage = "Please ener a name")]
         public string Name { get; set; }
 
